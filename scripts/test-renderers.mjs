@@ -81,7 +81,8 @@ try {
   for (const [name, role] of Object.entries(roles)) {
     equal(opencode.agents[name].model, opencodeModels[role.tier], `OpenCode ${name} model`);
     equal(opencode.agents[name].readonly, role.readOnly, `OpenCode ${name} read-only`);
-    assertInstructions(opencode.agents[name].instructions, `OpenCode ${name} instructions`, name === "primary");
+    assertInstructions(`${opencode.instructions} ${opencode.agents[name].instructions}`, `OpenCode ${name} instructions`, name === "primary");
+    if (opencode.agents[name].instructions.includes("BENJAMIN-PLUS MODE ACTIVE")) fail(`OpenCode ${name}: shared policy repeated per agent`);
   }
 
   for (const [name, renderer, permission] of [

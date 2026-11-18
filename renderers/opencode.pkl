@@ -8,12 +8,13 @@ output {
   value = new Mapping {
     ["$schema"] = "https://opencode.ai/config.json"
     ["model"] = profile.models[primary.preset].model
+    ["instructions"] = "\(profile.policy.efficiencyInstructions) \(profile.policy.safetyInstructions) \(profile.environment.instructions)"
     ["agents"] = new Mapping {
       for (name, role in profile.roles) {
         [name] = new Mapping {
           ["model"] = profile.models[role.preset].model
           ["readonly"] = role.readOnly
-          ["instructions"] = "\(if (name == "primary") profile.policy.primaryInstructions else "") \(profile.policy.efficiencyInstructions) \(profile.policy.safetyInstructions) \(role.instructions) \(profile.environment.instructions)"
+          ["instructions"] = "\(if (name == "primary") profile.policy.primaryInstructions else "") \(role.instructions)".trim()
         }
       }
     }
