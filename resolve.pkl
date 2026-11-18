@@ -22,6 +22,14 @@ function claudePlugins(plugins: Listing<schema.Plugin>, scope: schema.Scope): Li
     }
   }
 
+/// Plugins bound to the scope, in catalog order.
+function plugins(plugins: Listing<schema.Plugin>, scope: schema.Scope): Listing<schema.Plugin> =
+  new Listing {
+    for (plugin in plugins) {
+      when (matches(plugin.bind, scope)) { plugin }
+    }
+  }
+
 /// MCP servers bound to the scope, in catalog order.
 function mcpServers(servers: Listing<schema.McpServer>, scope: schema.Scope): Listing<schema.McpServer> =
   new Listing {

@@ -83,6 +83,10 @@ class Plugin {
   marketplace: String
   /// GitHub owner/repo that hosts the marketplace.
   repo: String
+  /// Git URL of the Codex marketplace. Unset means the plugin is not installed on Codex.
+  codexSource: String? = null
+  /// Pi package specifier. Unset means the plugin is not installed on Pi.
+  piPackage: String? = null
   bind: Binding = new {}
 }
 
