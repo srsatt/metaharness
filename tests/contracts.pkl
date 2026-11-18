@@ -1,6 +1,20 @@
 import "../defaults.pkl" as defaults
+import "../resolve.pkl" as resolve
+import "../schema.pkl" as schema
 
 local profile = defaults.value
+
+local catalog = new Listing<schema.Skill> {
+  new { name = "everywhere" }
+  new { name = "codex-only"; bind { harnesses = new Listing { "codex" } } }
+  new { name = "work-only"; bind { profiles = new Listing { "work" } } }
+  new { name = "not-pi"; bind { exceptHarnesses { "pi" } } }
+  new { name = "one-target"; bind { targets = new Listing { "claude-work" } } }
+  new { name = "excluded-wins"; bind { harnesses = new Listing { "codex" }; exceptHarnesses { "codex" } } }
+}
+
+local function names(targetId: String, profileName: String, harnessName: schema.Harness): List<String> =
+  resolve.skillNames(catalog, new schema.Scope { target = targetId; profile = profileName; harness = harnessName }).toList()
 
 output {
   value = new Mapping {
@@ -13,7 +27,11 @@ output {
     ["codexPresets"] = profile.models["cheap"].codexModel == "gpt-5.6-terra" && profile.models["cheap"].codexEffort == "medium" && profile.models["medium"].codexModel == "gpt-5.6-sol" && profile.models["medium"].codexEffort == "high" && profile.models["max"].codexModel == "gpt-6-astra" && profile.models["max"].codexEffort == "high"
     ["routing"] = profile.policy.routing["failed_authoritative_check"] == "implementer" && profile.policy.routing["architecture"] == "architect" && profile.policy.routing["migration"] == "architect" && profile.policy.routing["rfc"] == "architect" && profile.policy.routing["difficult_decomposition"] == "architect" && profile.policy.routing["substantial_architecture_plan_or_draft"] == "architect" && profile.policy.routing["explicit_solution_architect_request"] == "solution-architect" && profile.policy.routing["project_specification"] == "solution-architect" && profile.policy.routing["greenfield_exploration"] == "solution-architect" && profile.policy.routing["exceptional_multi_system_design"] == "solution-architect" && profile.policy.primaryInstructions.contains("immediately invoke architect before implementation when available") && profile.policy.primaryInstructions.contains("Invoke solution-architect only when the user explicitly requests it") && profile.policy.primaryInstructions.contains("Do not invoke solution-architect for routine architecture work.") && profile.policy.safetyInstructions.contains("Never weaken permissions")
     ["benjaminPlus"] = profile.policy.efficiencyInstructions.contains("BENJAMIN-PLUS MODE ACTIVE") && profile.policy.efficiencyInstructions.contains("**1. Recon in one pass.**") && profile.policy.efficiencyInstructions.contains("**5. Polling is a step.**")
+    ["sessionDiscipline"] = profile.policy.primaryInstructions.contains("decision list") && profile.policy.primaryInstructions.contains("explicit cheap model") && profile.policy.safetyInstructions.contains("npm publish --dry-run") && profile.policy.safetyInstructions.contains("never use sed -i")
     ["skillsExplicit"] = profile.skillSources.isEmpty && profile.skillExtensions.isEmpty
+    ["bindingCodexWork"] = names("codex-work", "work", "codex") == List("everywhere", "codex-only", "work-only", "not-pi")
+    ["bindingClaudeWork"] = names("claude-work", "work", "claude") == List("everywhere", "work-only", "not-pi", "one-target")
+    ["bindingPiPersonal"] = names("pi-gonka", "personal", "pi") == List("everywhere")
   }
   renderer = new JsonRenderer {}
 }

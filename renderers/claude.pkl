@@ -10,6 +10,7 @@ output {
       ["model"] = profile.models[profile.roles["primary"].preset].nativeModel
       ["permissions"] = new Mapping { ["defaultMode"] = "ask" }
       ["environmentSettings"] = profile.environment.settings
+      ["deny"] = profile.environment.claudeDeny
       ["instructions"] = "\(profile.policy.primaryInstructions) \(profile.policy.efficiencyInstructions) \(profile.policy.safetyInstructions) \(profile.roles["primary"].instructions) \(profile.environment.instructions)"
     }
     ["agents"] = new Mapping {

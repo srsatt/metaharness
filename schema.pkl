@@ -35,6 +35,8 @@ class Environment {
   capabilities: Listing<String> = new {}
   skillPaths: Mapping<String, String> = new {}
   settings: Mapping<String, String> = new {}
+  /// Claude Code permission patterns denied outright, for example "Bash(sed -i:*)".
+  claudeDeny: Listing<String> = new {}
 }
 
 class SkillSource {
@@ -56,6 +58,55 @@ class ClaudePlugin {
   marketplace: String
   /// GitHub owner/repo that hosts the marketplace.
   repo: String
+}
+
+typealias Harness = "claude"|"codex"|"pi"|"opencode"|"gemini"
+
+/// Where a capability is emitted. A null allow-list means all; exclusions win over inclusions.
+class Binding {
+  harnesses: Listing<Harness>? = null
+  profiles: Listing<String>? = null
+  /// Emitted target ids, for combinations a harness or profile list cannot express.
+  targets: Listing<String>? = null
+  exceptHarnesses: Listing<Harness> = new {}
+  exceptProfiles: Listing<String> = new {}
+}
+
+class Skill {
+  name: String
+  bind: Binding = new {}
+}
+
+/// A Claude Code marketplace plugin. Codex plugins are not modeled yet.
+class Plugin {
+  name: String
+  marketplace: String
+  /// GitHub owner/repo that hosts the marketplace.
+  repo: String
+  bind: Binding = new {}
+}
+
+/// A stdio server sets `command`; a remote one sets `url`. Unset optional fields are not emitted.
+class McpServer {
+  name: String
+  url: String?
+  command: String?
+  args: Listing<String>?
+  cwd: String?
+  env: Mapping<String, String>?
+  enabled: Boolean?
+  toolTimeoutSec: Number?
+  startupTimeoutSec: Number?
+  /// Environment variable that holds a bearer token for remote servers.
+  bearerTokenEnvVar: String?
+  bind: Binding = new {}
+}
+
+/// One emitted combination of profile and harness.
+class Scope {
+  target: String
+  profile: String
+  harness: Harness
 }
 
 class Profile {

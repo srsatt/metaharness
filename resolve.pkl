@@ -1,0 +1,39 @@
+module metaharness.resolve
+
+import "schema.pkl"
+
+local function allowed(list: Listing<String>?, value: String): Boolean =
+  list == null || list.toList().contains(value)
+
+function matches(bind: schema.Binding, scope: schema.Scope): Boolean =
+  allowed(bind.harnesses, scope.harness)
+    && allowed(bind.profiles, scope.profile)
+    && allowed(bind.targets, scope.target)
+    && !bind.exceptHarnesses.toList().contains(scope.harness)
+    && !bind.exceptProfiles.toList().contains(scope.profile)
+
+/// Plugins bound to the scope, as the profile-level type, in catalog order.
+function claudePlugins(plugins: Listing<schema.Plugin>, scope: schema.Scope): Listing<schema.ClaudePlugin> =
+  new Listing {
+    for (plugin in plugins) {
+      when (matches(plugin.bind, scope)) {
+        new schema.ClaudePlugin { name = plugin.name; marketplace = plugin.marketplace; repo = plugin.repo }
+      }
+    }
+  }
+
+/// MCP servers bound to the scope, in catalog order.
+function mcpServers(servers: Listing<schema.McpServer>, scope: schema.Scope): Listing<schema.McpServer> =
+  new Listing {
+    for (server in servers) {
+      when (matches(server.bind, scope)) { server }
+    }
+  }
+
+/// Skill names bound to the scope, in catalog order.
+function skillNames(skills: Listing<schema.Skill>, scope: schema.Scope): Listing<String> =
+  new Listing {
+    for (skill in skills) {
+      when (matches(skill.bind, scope)) { skill.name }
+    }
+  }
