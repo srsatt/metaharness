@@ -37,6 +37,10 @@ class Environment {
   settings: Mapping<String, String> = new {}
   /// Claude Code permission patterns denied outright, for example "Bash(sed -i:*)".
   claudeDeny: Listing<String> = new {}
+  /// Claude Code permission patterns allowed outright, for example "Bash(ghw:*)".
+  claudeAllow: Listing<String> = new {}
+  /// Command prefixes Codex may run without asking, for example "ghw". Rendered as a Codex execpolicy rules file.
+  codexAllow: Listing<String> = new {}
 }
 
 class SkillSource {
@@ -85,6 +89,8 @@ class Plugin {
   repo: String
   /// Git URL of the Codex marketplace. Unset means the plugin is not installed on Codex.
   codexSource: String? = null
+  /// Git ref of the Codex marketplace. Unset means the default branch.
+  codexRef: String? = null
   /// Pi package specifier. Unset means the plugin is not installed on Pi.
   piPackage: String? = null
   bind: Binding = new {}

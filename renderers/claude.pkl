@@ -11,6 +11,7 @@ output {
       ["permissions"] = new Mapping { ["defaultMode"] = "ask" }
       ["environmentSettings"] = profile.environment.settings
       ["deny"] = profile.environment.claudeDeny
+      ["allow"] = profile.environment.claudeAllow
       ["instructions"] = "\(profile.policy.primaryInstructions) \(profile.policy.efficiencyInstructions) \(profile.policy.safetyInstructions) \(profile.roles["primary"].instructions) \(profile.environment.instructions)"
     }
     ["agents"] = new Mapping {

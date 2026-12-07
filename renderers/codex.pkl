@@ -33,6 +33,7 @@ output {
         ["default_subagent_reasoning_effort"] = profile.models["medium"].codexEffort
       }
     }
+    ["allow"] = profile.environment.codexAllow
     ["agents"] = agentConfigs
     ["routing"] = profile.policy.routing
     ["skills"] = profile.exposedSkills
