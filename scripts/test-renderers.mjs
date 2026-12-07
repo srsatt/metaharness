@@ -12,6 +12,7 @@ const roles = {
   architect: {tier: "medium", readOnly: true},
   "solution-architect": {tier: "max", readOnly: true},
   reviewer: {tier: "max", readOnly: true},
+  "design-adversary": {tier: "medium", readOnly: true},
   researcher: {tier: "cheap", readOnly: true},
 };
 const codexModels = {

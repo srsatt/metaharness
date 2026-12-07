@@ -12,7 +12,7 @@ output {
       ["environmentSettings"] = profile.environment.settings
       ["deny"] = profile.environment.claudeDeny
       ["allow"] = profile.environment.claudeAllow
-      ["instructions"] = "\(profile.policy.primaryInstructions) \(profile.policy.efficiencyInstructions) \(profile.policy.safetyInstructions) \(profile.roles["primary"].instructions) \(profile.environment.instructions)"
+      ["instructions"] = "\(profile.policy.primaryInstructions) \(profile.policy.efficiencyInstructions) \(profile.policy.safetyInstructions) \(profile.roles["primary"].composed) \(profile.environment.instructions)"
     }
     ["agents"] = new Mapping {
       for (name, role in profile.roles) {
@@ -22,7 +22,7 @@ output {
           ["description"] = role.description
           ["effort"] = profile.models[role.preset].effort
           ["canDelegate"] = role.canDelegate
-          ["instructions"] = "\(if (name == "primary") profile.policy.primaryInstructions else "") \(profile.policy.efficiencyInstructions) \(profile.policy.safetyInstructions) \(role.instructions) \(profile.environment.instructions)"
+          ["instructions"] = "\(if (name == "primary") profile.policy.primaryInstructions else "") \(profile.policy.efficiencyInstructions) \(profile.policy.safetyInstructions) \(role.composed) \(profile.environment.instructions)"
         }
       }
     }

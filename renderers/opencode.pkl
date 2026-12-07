@@ -14,7 +14,7 @@ output {
         [name] = new Mapping {
           ["model"] = profile.models[role.preset].model
           ["readonly"] = role.readOnly
-          ["instructions"] = "\(if (name == "primary") profile.policy.primaryInstructions else "") \(role.instructions)".trim()
+          ["instructions"] = "\(if (name == "primary") profile.policy.primaryInstructions else "") \(role.composed)".trim()
         }
       }
     }
